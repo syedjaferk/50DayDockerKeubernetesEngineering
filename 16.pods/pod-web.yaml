@@ -1,0 +1,26 @@
+apiVersion: v1 # Form / Template the current API version points to.
+kind: Pod # Resource type
+metadata: # name on top of a book
+  name: web
+  labels:
+    app: web
+    env: dev
+
+spec: # the actual containers run inside the pod.
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80 # 8 -> trailing zeros in decimal is a problem.
+
+script: |
+    echo "Line 1"
+    echo "Line 2"
+    echo "Line 3"
+
+descriptions: >
+  This is a very long
+  descriptions for sample > brackets
+  for readability
+
+  This is a very long descriptions for sample > brackets for readability

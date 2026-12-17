@@ -1,0 +1,8 @@
+# The dependency the first init container waits for. Apply it AFTER the pod to see the waiting.
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  ports:
+    - port: 80

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-demo
+spec:
+    restartPolicy: Always
+  containers:
+    - name: app
+      image: busybox
+      command: ["sh", "-c", "echo Hello $NAME from $CITY; exit 0"]
+      env:
+        - name: NAME
+          value: "Syed Jafer"
+        - name: CITY
+          value: "Chennai"

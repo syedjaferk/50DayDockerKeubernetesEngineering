@@ -1,0 +1,39 @@
+name: Syed
+city: chennai # City Name
+languages:
+  - Tamil
+  - English
+
+replicas: 3
+version: 1.5
+
+enabled: true
+debug: false
+
+nickname: null
+something: ~
+
+message: "Hello From Chennai"
+
+
+answer: "yes" # true
+versions: "1.10" # 1.1
+
+tag: "#latest"
+
+address:
+  country: India
+  state: Tamil Nadu
+  city: Chennai
+
+office_address:
+  country:
+
+students:
+  - name: Arun
+    age: 21
+    city: Chennai
+
+  - name: Priya
+    age: 22
+    city: Coimbatore

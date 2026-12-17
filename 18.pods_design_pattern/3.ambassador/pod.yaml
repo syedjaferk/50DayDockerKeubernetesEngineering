@@ -1,0 +1,14 @@
+# Ambassador pattern: the app talks to localhost, a proxy container forwards to the real server.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ambassador-demo
+spec:
+  terminationGracePeriodSeconds: 2
+  containers:
+    - name: app                     # knows only localhost:6379
+      image: redis:7-alpine         # used here for its redis-cli tool
+      command: ["sh", "-c", "sleep 3600"]
+    - name: ambassador              # forwards localhost:6379 to the "redis" Service
+      image: alpine/socat:1.8.0.0
+      args: ["TCP-LISTEN:6379,fork,reuseaddr", "TCP:redis:6379"]
